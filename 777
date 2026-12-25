@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Итоги года ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .deck {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    height: 100%;
+    max-height: 840px;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.9);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(219, 39, 119, 0.15), 0 0 0 1px rgba(255,255,255,0.6);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .slide .emoji { font-size: 56px; margin-bottom: 14px; line-height: 1; }
+  .slide h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #9d174d;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .slide h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #be185d;
+    margin-bottom: 14px;
+  }
+  .slide p {
+    font-size: 17px;
+    color: #831843;
+    line-height: 1.55;
+    max-width: 520px;
+  }
+  .slide .quote {
+    font-size: 18px;
+    font-style: italic;
+    color: #be185d;
+    background: rgba(252, 231, 243, 0.8);
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin: 6px 0;
+    border-left: 4px solid #f472b6;
+    max-width: 520px;
+  }
+  .slide ul {
+    list-style: none;
+    text-align: left;
+    max-width: 500px;
+    margin: 6px auto 0;
+  }
+  .slide ul li {
+    font-size: 16px;
+    color: #831843;
+    padding: 9px 0 9px 32px;
+    position: relative;
+    line-height: 1.45;
+    border-bottom: 1px dashed rgba(244, 114, 182, 0.35);
+  }
+  .slide ul li:last-child { border-bottom: none; }
+  .slide ul li::before {
+    content: "♥";
+    position: absolute;
+    left: 8px;
+    color: #f472b6;
+    font-size: 14px;
+  }
+  .slide .big {
+    font-size: 21px;
+    font-weight: 700;
+    color: #9d174d;
+    line-height: 1.5;
+  }
+  .slide .sub {
+    font-size: 14px;
+    color: #a21caf;
+    margin-top: 16px;
+    opacity: 0.85;
+  }
+  .slide .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+    max-width: 520px;
+  }
+  .slide .tag {
+    background: rgba(252, 231, 243, 0.9);
+    color: #be185d;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(244, 114, 182, 0.4);
+  }
+  .hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #be185d;
+    opacity: 0.6;
+    text-align: center;
+    width: 90%;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .dots {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90%;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(190, 24, 93, 0.25);
+    transition: all 0.3s;
+  }
+  .dot.active { background: #be185d; width: 20px; border-radius: 4px; }
+  @media (max-width: 520px) {
+    .slide { padding: 28px 16px; border-radius: 22px; }
+    .slide h1 { font-size: 27px; }
+    .slide h2 { font-size: 19px; }
+    .slide p { font-size: 15px; }
+    .slide .quote { font-size: 15px; padding: 10px 14px; }
+    .slide ul li { font-size: 14px; padding: 8px 0 8px 26px; }
+    .slide .emoji { font-size: 42px; margin-bottom: 10px; }
+    .slide .tag { font-size: 13px; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="dots" id="dots"></div>
+
+  <!-- 1 -->
+  <div class="slide active">
+    <div class="emoji">💌</div>
+    <h1>Итоги года</h1>
+    <p class="big">Inal & Кристиночка</p>
+    <p class="sub">2021 → 2026 · год за годом, сообщение за сообщением</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="slide">
+    <div class="emoji">🌱</div>
+    <h2>Как всё начиналось</h2>
+    <p>27 декабря 2021 — первые фото. С тех пор переписка не прекращается: 2021, 2022, 2023… и вот уже 2026.</p>
+    <p class="sub">Год за годом, сообщение за сообщением.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="slide">
+    <div class="emoji">🐾</div>
+    <h2>Вы двое — это отдельный жанр</h2>
+    <div class="quote">«ты любимка моя» — «и тыыы моя»</div>
+    <div class="quote">«кися» — «мяу»</div>
+    <div class="quote">«умничка» — «и ты»</div>
+    <div class="quote">«солнышко» — «жопка»</div>
+    <p class="sub">У вас свой язык, который понимаете только вы. И это самое ценное.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="slide">
+    <div class="emoji">🔐</div>
+    <h2>Ваши слова-пароли</h2>
+    <div class="tags">
+      <span class="tag">любимка</span>
+      <span class="tag">кися</span>
+      <span class="tag">мяу</span>
+      <span class="tag">няняня</span>
+      <span class="tag">солнышко</span>
+      <span class="tag">булочка</span>
+      <span class="tag">вонючка</span>
+      <span class="tag">мимишка</span>
+      <span class="tag">умничка</span>
+      <span class="tag">жопка</span>
+    </div>
+    <p class="sub">Слова, которые значат больше, чем кажется.</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="slide">
+    <div class="emoji">🌅</div>
+    <h2>Ваши ритуалы</h2>
+    <ul>
+      <li>«Доброе утро ❤️❤️❤️» — «как выспалась?»</li>
+      <li>«Че делаешь?» — «скучаю»</li>
+      <li>«Ты где?» — «я дома, кися»</li>
+      <li>Обязательное «не усни 😡😡😡» перед созвоном</li>
+      <li>«Умничка» после каждого достижения — и это работает в обе стороны</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="slide">
+    <div class="emoji">✨</div>
+    <h2>Избранные моменты года</h2>
+    <ul>
+      <li>Музей в Пятигорске и «че за сузей» 😄</li>
+      <li>Багира, которая «коза» и одновременно «ты»</li>
+      <li>«Закажи доставку» — «какую доставку?!» — «грудку сок» 🍗</li>
+      <li>Тревожные 37.5 и забота: «чай с лимоном выпей»</li>
+      <li>Маник с кроликом к Пасхе — «я сижу просто» 🐰</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="slide">
+    <div class="emoji">🗺️</div>
+    <h2>География переписки</h2>
+    <ul>
+      <li>Пятигорск — музей, Озон с бабушкой, «я сама ниче не понимаю»</li>
+      <li>Хасанья — «заказ взял», «с каждой стороны дороги перекрыты», «еле выбираюсь»</li>
+      <li>Дом — «я дома кися», «куру жарю»</li>
+      <li>Везде — «скучаю» и «и яяяяяя»</li>
+    </ul>
+  </div>
+
+  <!-- 8 -->
+  <div class="slide">
+    <div class="emoji">🎮</div>
+    <h2>Бравл Старс</h2>
+    <ul>
+      <li>«Щас у бравл пойдем кубки поднимать»</li>
+      <li>«До 100к мне»</li>
+      <li>«Заходиии» — «идуууу»</li>
+      <li>«Играем?» — «Дя»</li>
+      <li>«Я щас вообще в испытание пойду у тебя на аккаунте»</li>
+    </ul>
+    <p class="sub">Совместные катки — это тоже язык любви.</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="slide">
+    <div class="emoji">🐱</div>
+    <h2>Стикеры и котики</h2>
+    <p>Котики, «мяу», «няняня», стикеры с сердечками и объятиями — это отдельная линия вашей переписки.</p>
+    <p class="sub">Иногда стикер говорит больше, чем слова.</p>
+  </div>
+
+  <!-- 10 -->
+  <div class="slide">
+    <div class="emoji">💬</div>
+    <h2>Цитаты года</h2>
+    <div class="quote">«ты любимка моя»</div>
+    <div class="quote">«и тыыы моя»</div>
+    <div class="quote">«умничка»</div>
+    <div class="quote">«скучааааб»</div>
+    <div class="quote">«и яяяяяя»</div>
+  </div>
+
+  <!-- 11 -->
+  <div class="slide">
+    <div class="emoji">💊</div>
+    <h2>Забота в мелочах</h2>
+    <p>«Давление и температуру померяй»</p>
+    <p>«Чай с лимоном выпей»</p>
+    <p>«Колдрекс пить будешь?»</p>
+    <p class="sub">Даже когда что-то идёт не так и кружок не отправляется — вы всё равно рядом.</p>
+  </div>
+
+  <!-- 12 -->
+  <div class="slide">
+    <div class="emoji">🤍</div>
+    <h2>Что вы поняли за год</h2>
+    <ul>
+      <li>Можно обзываться «дурак», «балбес», «простааааа» — и через минуту писать «люблю тебя солнышко».</li>
+      <li>Расстояние, работа, дела — ничто не отменяет «скучааааб» и «и яяяяяя».</li>
+      <li>Даже когда не грузит кружок — вы всё равно на связи.</li>
+    </ul>
+  </div>
+
+  <!-- 13 -->
+  <div class="slide">
+    <div class="emoji">🧸</div>
+    <h2>Что вы пережили вместе</h2>
+    <ul>
+      <li>2021 → 2022 → 2023 → 2026</li>
+      <li>Переезды, работа, дела, расстояния</li>
+      <li>Болезни и тревоги — и заботу в ответ</li>
+      <li>Ссоры и примирения — «ты дурак» → «люблю тебя»</li>
+      <li>И всё это — с тем же «мяу» и теми же котиками</li>
+    </ul>
+  </div>
+
+  <!-- 14 -->
+  <div class="slide">
+    <div class="emoji">🎁</div>
+    <h2>Пожелание на следующий год</h2>
+    <ul>
+      <li>Больше «няняня» и «мяяяяя»</li>
+      <li>Совместных каток в Бравле</li>
+      <li>«Доброе утро ❤️❤️❤️» без пропусков</li>
+      <li>Меньше «не грузит» и «ты зачем кричишь»</li>
+      <li>И побольше «и тыыы моя»</li>
+    </ul>
+  </div>
+
+  <!-- 15 -->
+  <div class="slide">
+    <div class="emoji">❤️</div>
+    <h2>Главный итог</h2>
+    <p class="big">Вы пережили вместе и 2021, и 2022, и 2023, и дожили до 2026 —<br>с тем же «мяу», теми же стикерами с котиками<br>и тем же «и тыыы моя».</p>
+    <p class="sub">Это и есть любовь.</p>
+  </div>
+
+  <div class="hint" id="hint">Листай свайпом на телефоне · стрелками ← → на компьютере</div>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var dotsWrap = document.getElementById('dots');
+  var hint = document.getElementById('hint');
+  var current = 0;
+
+  for (var i = 0; i < slides.length; i++) {
+    var d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  }
+  var dots = document.querySelectorAll('.dot');
+
+  function go(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  // Клавиатура — единственный способ листать на ПК
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    }
+  });
+
+  // Свайп — единственный способ листать на телефоне
+  var startX = 0, startY = 0, touching = false;
+  document.addEventListener('touchstart', function(e) {
+    if (!e.touches || e.touches.length === 0) return;
+    touching = true;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function(e) {
+    if (!touching) return;
+    touching = false;
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) go(current + 1);
+      else go(current - 1);
+    }
+  }, { passive: true });
+
+  // Подсказка исчезает через 4 секунды
+  setTimeout(function(){ hint.style.transition = 'opacity 0.5s'; hint.style.opacity = '0'; }, 4000);
+
+  go(0);
+</script>
+</body>
+</html>
